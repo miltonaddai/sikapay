@@ -58,3 +58,7 @@ Warm African-fintech palette: ivory `#FAF7F0`, forest emerald `#0A4D3C`, gold `#
 ## Sandbox API
 
 `GET /api/health`, `GET /api/markets`, `POST /api/sandbox/signup`, `GET|PATCH /api/merchant`, `GET|POST /api/payments`, `GET|POST /api/treasury`, `GET|POST /api/xstocks`, `GET|POST /api/lending`.
+
+## License
+
+[MIT](LICENSE) © 2026 The SikaPay Developers
