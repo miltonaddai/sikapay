@@ -24,6 +24,8 @@ export const config = {
   /** Target chain. Sandbox never touches a network; "solana-devnet" is the first live target. */
   chain: process.env.CHAIN ?? "solana-devnet",
   sandbox: {
+    /** FAKE MoMo numbers are a country's area code + this, e.g. "0244 000000". Never a real person's. */
+    fakePhoneSuffix: process.env.FAKE_PHONE ?? "000000",
     /** How long a simulated MoMo approval takes before the webhook "arrives". */
     settleMs: Number(process.env.SANDBOX_SETTLE_MS ?? 1500),
   },

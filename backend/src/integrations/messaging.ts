@@ -48,7 +48,7 @@ export interface UssdContext {
 
 /**
  * Stateless menu: the provider resends the whole input path each step, so we route on it.
- * Path "" -> main menu, "2*0241234567*50" -> request ₵50 from that payer (a FAKE example MoMo number), etc.
+ * Path "" -> main menu, "2*<payer phone>*50" -> request ₵50 from that payer, etc.
  */
 export async function handleUssd(req: UssdRequest, ctx: UssdContext): Promise<string> {
   const m = ctx.merchantFor(req.phoneNumber)

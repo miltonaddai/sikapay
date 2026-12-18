@@ -32,6 +32,7 @@ integrationsRouter.post("/collections", h(async (req, res) => {
   const c = await integrations.rails.collect({
     railId: String(b.railId ?? m.railId), payerPhone: String(b.payerPhone ?? ""), merchantId: m.id,
     amount: money(m.currency, Number(b.amount)), description: b.description, reference: b.reference,
+    simulate: b.simulate === undefined ? undefined : String(b.simulate),
   })
   res.status(202).json(c)
 }))

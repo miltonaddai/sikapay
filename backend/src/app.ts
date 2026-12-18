@@ -1,3 +1,4 @@
+import { fakePhone } from "./integrations/fixtures.js"
 import express from "express"
 import { MARKETS } from "./data.js"
 import { integrationsRouter } from "./integrations/routes.js"
@@ -51,7 +52,7 @@ app.post("/api/sandbox/signup", (req, res) => {
     category: String(b.category ?? "Market Trader"),
     country: String(b.country ?? "GH"),
     providerId: String(b.providerId ?? "mtn-gh"),
-    phone: String(b.phone ?? ""),
+    phone: String(b.phone || fakePhone(String(b.country ?? "GH"))),
     autoParkPct: Number(b.autoParkPct ?? 40),
     createdAt: new Date().toISOString(),
   }

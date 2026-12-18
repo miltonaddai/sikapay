@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { formatLocal, formatUsd, fromUsd, MARKETS, marketByCode, providerById, toUsd } from "./markets"
+import { fakePhoneFor, formatLocal, formatUsd, fromUsd, MARKETS, marketByCode, providerById, toUsd } from "./markets"
 
 describe("markets data", () => {
   it("has unique country codes and globally unique provider ids", () => {
@@ -37,5 +37,12 @@ describe("market helpers", () => {
   it("falls back to the first provider for an unknown id", () => {
     expect(providerById(gh, "mtn-gh").name).toBe("MTN MoMo")
     expect(providerById(gh, "nope")).toBe(gh.providers[0])
+  })
+})
+
+describe("FAKE sandbox phone numbers", () => {
+  it("are each country's area code + the FAKE suffix", () => {
+    expect(fakePhoneFor("GH")).toBe("0244 000000")
+    for (const m of MARKETS) expect(m.phonePlaceholder).toBe(`${m.areaCode} 000000`)
   })
 })

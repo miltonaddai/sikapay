@@ -1,17 +1,17 @@
 // End-to-end over HTTP: signup -> MoMo collection -> webhook -> auto-park -> wallet / SMS / USSD / lending.
-// All MoMo phone numbers in this file are FAKE test numbers, not real people's.
+// The only phone number used is the FAKE sandbox number: area code + FAKE_PHONE (see fixtures fakePhone).
 import { after, before, describe, it } from "node:test"
 import assert from "node:assert/strict"
 import type { Server } from "node:http"
 import type { AddressInfo } from "node:net"
 import { app } from "./app.js"
 import { config } from "./integrations/config.js"
-import { FX_MID, RAIL_ROUTES, RAMP_PRICING } from "./integrations/fixtures.js"
+import { AREA_CODES, FX_MID, RAIL_ROUTES, RAMP_PRICING, fakePhone } from "./integrations/fixtures.js"
 import { MARKETS as FRONTEND_MARKETS } from "../../frontend/src/data/markets.js"
 
 let server: Server
 let base = ""
-const MERCHANT_PHONE = "0244123456"
+const PHONE = fakePhone("GH")
 
 async function api<T = any>(path: string, init?: { method?: string; body?: unknown; form?: Record<string, string> }) {
   const res = await fetch(base + path, {
@@ -32,7 +32,7 @@ const until = async (check: () => Promise<boolean>, ms = 2000) => {
 }
 
 async function signup(autoParkPct = 40) {
-  const { data } = await api("/api/sandbox/signup", { body: { businessName: "Demo Produce", country: "GH", providerId: "mtn-gh", phone: MERCHANT_PHONE, autoParkPct } })
+  const { data } = await api("/api/sandbox/signup", { body: { businessName: "Demo Produce", country: "GH", providerId: "mtn-gh", phone: PHONE, autoParkPct } })
   return data.merchant.id as string
 }
 
@@ -53,7 +53,7 @@ describe("API", () => {
 
   it("a paid sale auto-parks into USDC and sends receipts", async () => {
     const id = await signup(40)
-    const { status, data: col } = await api("/api/integrations/collections", { body: { merchantId: id, payerPhone: "0201112233", amount: 500 } })
+    const { status, data: col } = await api("/api/integrations/collections", { body: { merchantId: id, payerPhone: PHONE, amount: 500 } })
     assert.equal(status, 202)
     assert.equal(col.status, "pending")
 
@@ -71,13 +71,13 @@ describe("API", () => {
     assert.equal(sales[0].parked.minor, expected)
 
     const { data: outbox } = await api("/api/integrations/sms/outbox")
-    assert.ok(outbox.some((m: any) => m.to === "0201112233" && /you paid 500\.00 GHS/.test(m.text)))
-    assert.ok(outbox.some((m: any) => m.to === MERCHANT_PHONE && /12\.82 USDC saved/.test(m.text)))
+    assert.ok(outbox.some((m: any) => m.to === PHONE && /you paid 500\.00 GHS/.test(m.text)))
+    assert.ok(outbox.some((m: any) => m.to === PHONE && /12\.82 USDC saved/.test(m.text)))
   })
 
   it("a declined payment records no sale and parks nothing", async () => {
     const id = await signup()
-    const { data: col } = await api("/api/integrations/collections", { body: { merchantId: id, payerPhone: "0200000000", amount: 50 } })
+    const { data: col } = await api("/api/integrations/collections", { body: { merchantId: id, payerPhone: PHONE, amount: 50, simulate: "insufficient_funds" } })
     await until(async () => (await api(`/api/integrations/collections/${col.id}`)).data.status !== "pending")
     const { data } = await api(`/api/integrations/collections/${col.id}`)
     assert.equal(data.status, "failed")
@@ -88,7 +88,7 @@ describe("API", () => {
 
   it("with auto-park at 0% the sale is recorded but nothing converts", async () => {
     const id = await signup(0)
-    const { data: col } = await api("/api/integrations/collections", { body: { merchantId: id, payerPhone: "0201112233", amount: 20 } })
+    const { data: col } = await api("/api/integrations/collections", { body: { merchantId: id, payerPhone: PHONE, amount: 20 } })
     await until(async () => (await api(`/api/integrations/sales?merchantId=${id}`)).data.length === 1)
     assert.equal((await api(`/api/integrations/sales?merchantId=${id}`)).data[0].collectionId, col.id)
     assert.deepEqual((await api(`/api/integrations/wallets/${id}`)).data.balances, [])
@@ -96,15 +96,15 @@ describe("API", () => {
 
   it("serves the USSD menu as plain text to form posts", async () => {
     await signup()
-    const { data: menu } = await api("/api/integrations/ussd", { form: { sessionId: "s1", phoneNumber: "+233244123456", serviceCode: "*384#", text: "" } })
+    const { data: menu } = await api("/api/integrations/ussd", { form: { sessionId: "s1", phoneNumber: PHONE, serviceCode: "*384#", text: "" } })
     assert.match(menu, /^CON SikaPay · Demo Produce/)
-    const { data: reqd } = await api("/api/integrations/ussd", { form: { sessionId: "s1", phoneNumber: "+233244123456", serviceCode: "*384#", text: "2*0201112233*25" } })
-    assert.match(reqd, /^END Request sent to 0201112233 for 25\.00 GHS/)
+    const { data: reqd } = await api("/api/integrations/ussd", { form: { sessionId: "s1", phoneNumber: PHONE, serviceCode: "*384#", text: `2*${PHONE.replace(/\s/g, "")}*25` } })
+    assert.match(reqd, new RegExp(`^END Request sent to ${PHONE.replace(/\s/g, "")} for 25\\.00 GHS`))
   })
 
   it("quotes and fills an xStock buy from parked USDC", async () => {
     const id = await signup(100)
-    await api("/api/integrations/collections", { body: { merchantId: id, payerPhone: "0201112233", amount: 400 } })
+    await api("/api/integrations/collections", { body: { merchantId: id, payerPhone: PHONE, amount: 400 } })
     await until(async () => (await api(`/api/integrations/wallets/${id}`)).data.balances.length > 0)
     const { data: q } = await api("/api/integrations/xstocks/quote", { body: { symbol: "NVDAx", side: "buy", amount: 10 } })
     const { status, data: order } = await api("/api/integrations/xstocks/execute", { body: { quoteId: q.id, merchantId: id } })
@@ -116,7 +116,7 @@ describe("API", () => {
 
   it("underwrites from verified sales and enforces the limit on borrow", async () => {
     const id = await signup(100)
-    await api("/api/integrations/collections", { body: { merchantId: id, payerPhone: "0201112233", amount: 400 } })
+    await api("/api/integrations/collections", { body: { merchantId: id, payerPhone: PHONE, amount: 400 } })
     await until(async () => (await api(`/api/integrations/wallets/${id}`)).data.balances.length > 0)
     const { data: u } = await api(`/api/integrations/lending/underwrite/${id}`)
     assert.ok(u.score > 300)
@@ -132,10 +132,10 @@ describe("API", () => {
   })
 
   it("returns 404 for an unknown merchant and 400 for bad input", async () => {
-    const missing = await api("/api/integrations/collections", { body: { merchantId: "m_nope", payerPhone: "0201112233", amount: 5 } })
+    const missing = await api("/api/integrations/collections", { body: { merchantId: "m_nope", payerPhone: PHONE, amount: 5 } })
     assert.equal(missing.status, 404)
     const id = await signup()
-    const bad = await api("/api/integrations/collections", { body: { merchantId: id, payerPhone: "0201112233", amount: -5 } })
+    const bad = await api("/api/integrations/collections", { body: { merchantId: id, payerPhone: PHONE, amount: -5 } })
     assert.equal(bad.status, 400)
   })
 })
@@ -150,6 +150,10 @@ describe("frontend/backend data stay in sync", () => {
         assert.equal(route.country, market.code, p.id)
       }
     }
+  })
+
+  it("uses the same mobile area codes for the FAKE numbers", () => {
+    for (const m of FRONTEND_MARKETS) assert.equal(AREA_CODES[m.code], m.areaCode, m.code)
   })
 
   it("uses the same FX reference rates", () => {

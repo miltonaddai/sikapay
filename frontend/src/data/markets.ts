@@ -1,5 +1,13 @@
 export type CountryCode = "GH" | "KE" | "NG" | "SN" | "CI" | "ZA" | "UG"
 
+/**
+ * FAKE MoMo phone numbers: each country's mobile area code + this, e.g. "0244 000000".
+ * Set VITE_FAKE_PHONE in frontend/.env to change it. Never use a real person's number.
+ * (Read defensively: the backend tests import market data under plain Node, where import.meta.env is undefined.)
+ */
+export const FAKE_PHONE_SUFFIX: string = (import.meta as { env?: Record<string, string | undefined> }).env?.VITE_FAKE_PHONE || "000000"
+const fakePhone = (areaCode: string) => `${areaCode} ${FAKE_PHONE_SUFFIX}`
+
 export interface Provider {
   id: string
   name: string
@@ -20,7 +28,9 @@ export interface Market {
   locale: string
   decimals: number
   dial: string
-  /** FAKE MoMo phone number shown as the input placeholder: made up, not a real person's. */
+  /** Mobile area code, used to build the FAKE sandbox number. */
+  areaCode: string
+  /** Phone input placeholder and demo number: the FAKE sandbox number (area code + FAKE_PHONE_SUFFIX). */
   phonePlaceholder: string
   providers: Provider[]
   presets: number[]
@@ -39,7 +49,8 @@ export const MARKETS: Market[] = [
     locale: "en-GH",
     decimals: 2,
     dial: "+233",
-    phonePlaceholder: "0244 000 FAKE",
+    areaCode: "0244",
+    phonePlaceholder: fakePhone("0244"),
     providers: [
       { id: "mtn-gh", name: "MTN MoMo", short: "MTN", color: "#F5B731", ussd: "*170#", kind: "mobile-money" },
       { id: "telecel-gh", name: "Telecel Cash", short: "Telecel", color: "#D95D39", ussd: "*110#", kind: "mobile-money" },
@@ -58,7 +69,8 @@ export const MARKETS: Market[] = [
     locale: "en-KE",
     decimals: 2,
     dial: "+254",
-    phonePlaceholder: "0712 000 FAKE",
+    areaCode: "0712",
+    phonePlaceholder: fakePhone("0712"),
     providers: [
       { id: "mpesa-ke", name: "M-Pesa", short: "M-Pesa", color: "#10B981", ussd: "*334#", kind: "mobile-money" },
       { id: "airtel-ke", name: "Airtel Money", short: "Airtel", color: "#D95D39", ussd: "*334#", kind: "mobile-money" },
@@ -76,7 +88,8 @@ export const MARKETS: Market[] = [
     locale: "en-NG",
     decimals: 2,
     dial: "+234",
-    phonePlaceholder: "0803 000 FAKE",
+    areaCode: "0803",
+    phonePlaceholder: fakePhone("0803"),
     providers: [
       { id: "opay-ng", name: "OPay", short: "OPay", color: "#10B981", ussd: "*955#", kind: "wallet" },
       { id: "palmpay-ng", name: "PalmPay", short: "PalmPay", color: "#0A4D3C", ussd: "*861#", kind: "wallet" },
@@ -95,7 +108,8 @@ export const MARKETS: Market[] = [
     locale: "fr-SN",
     decimals: 0,
     dial: "+221",
-    phonePlaceholder: "77 000 FAKE",
+    areaCode: "77",
+    phonePlaceholder: fakePhone("77"),
     providers: [
       { id: "wave-sn", name: "Wave", short: "Wave", color: "#3B82F6", ussd: "*708#", kind: "mobile-money" },
       { id: "orange-sn", name: "Orange Money", short: "Orange", color: "#F97316", ussd: "#144#", kind: "mobile-money" },
@@ -113,7 +127,8 @@ export const MARKETS: Market[] = [
     locale: "fr-CI",
     decimals: 0,
     dial: "+225",
-    phonePlaceholder: "07 00 00 FAKE",
+    areaCode: "07",
+    phonePlaceholder: fakePhone("07"),
     providers: [
       { id: "wave-ci", name: "Wave", short: "Wave", color: "#3B82F6", ussd: "*155#", kind: "mobile-money" },
       { id: "orange-ci", name: "Orange Money", short: "Orange", color: "#F97316", ussd: "#144#", kind: "mobile-money" },
@@ -131,7 +146,8 @@ export const MARKETS: Market[] = [
     locale: "en-ZA",
     decimals: 2,
     dial: "+27",
-    phonePlaceholder: "082 000 FAKE",
+    areaCode: "082",
+    phonePlaceholder: fakePhone("082"),
     providers: [
       { id: "snapscan-za", name: "SnapScan", short: "SnapScan", color: "#0A4D3C", ussd: "QR", kind: "qr" },
       { id: "ozow-za", name: "Ozow", short: "Ozow", color: "#D99B26", ussd: "EFT", kind: "bank" },
@@ -150,7 +166,8 @@ export const MARKETS: Market[] = [
     locale: "en-UG",
     decimals: 0,
     dial: "+256",
-    phonePlaceholder: "0772 000 FAKE",
+    areaCode: "0772",
+    phonePlaceholder: fakePhone("0772"),
     providers: [
       { id: "mtn-ug", name: "MTN MoMo", short: "MTN", color: "#F5B731", ussd: "*165#", kind: "mobile-money" },
       { id: "airtel-ug", name: "Airtel Money", short: "Airtel", color: "#D95D39", ussd: "*185#", kind: "mobile-money" },
@@ -162,6 +179,9 @@ export const MARKETS: Market[] = [
 
 export const CATEGORIES = ["Market Trader", "Farmer / Agro", "Shop / Kiosk", "Wholesale"] as const
 export type Category = (typeof CATEGORIES)[number]
+
+/** The FAKE sandbox MoMo number for a country, e.g. fakePhoneFor("GH") === "0244 000000". */
+export const fakePhoneFor = (code: CountryCode) => marketByCode(code).phonePlaceholder
 
 export function marketByCode(code: CountryCode): Market {
   return MARKETS.find((m) => m.code === code) ?? MARKETS[0]

@@ -1,15 +1,15 @@
-// All MoMo phone numbers in this file are FAKE test numbers, not real people's.
+// The only phone number used is the FAKE sandbox number (fakePhoneFor in data/markets.ts).
 import type { ReactNode } from "react"
 import { act, renderHook } from "@testing-library/react"
 import { beforeEach, describe, expect, it, vi } from "vitest"
-import { marketByCode } from "@/data/markets"
+import { fakePhoneFor, marketByCode } from "@/data/markets"
 import { CRYPTO, XSTOCKS } from "@/data/assets"
 import { SandboxProvider, useSandbox, type SignupInput } from "./store"
 
 const wrapper = ({ children }: { children: ReactNode }) => <SandboxProvider>{children}</SandboxProvider>
 const GH = marketByCode("GH")
 
-const AMA: SignupInput = { businessName: "Demo Produce", category: "Market Trader", country: "GH", providerId: "mtn-gh", phone: "0244 000 FAKE", autoParkPct: 40 }
+const AMA: SignupInput = { businessName: "Demo Produce", category: "Market Trader", country: "GH", providerId: "mtn-gh", phone: fakePhoneFor("GH"), autoParkPct: 40 }
 
 /** A signed-up merchant, with balances zeroed where a test wants exact arithmetic. */
 function setup(input: Partial<SignupInput> = {}) {

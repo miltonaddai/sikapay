@@ -2,6 +2,13 @@
  * Offline data for the sandbox. Rates and prices are illustrative snapshots, not live quotes.
  * Keep provider ids in sync with frontend/src/data/markets.ts.
  */
+import { config } from "./config.js"
+
+/** Mobile area code per country (kept in sync with the frontend's markets.ts areaCode). */
+export const AREA_CODES: Record<string, string> = { GH: "0244", KE: "0712", NG: "0803", SN: "77", CI: "07", ZA: "082", UG: "0772" }
+
+/** The FAKE sandbox MoMo number for a country: its area code + FAKE_PHONE, e.g. "0244 000000". */
+export const fakePhone = (country = "GH") => `${AREA_CODES[country] ?? ""} ${config.sandbox.fakePhoneSuffix}`.trim()
 
 /** Mid-market FX: local units per 1 USD. */
 export const FX_MID: Record<string, number> = {
@@ -33,15 +40,13 @@ export const RAIL_ROUTES: Record<string, { country: string; currency: string; vi
 }
 
 /**
- * Magic payer numbers, in the spirit of the MTN MoMo / Daraja sandboxes:
- * match on the last 4 digits to force an outcome. Anything else succeeds.
- * FAKE MoMo numbers: these suffixes are our own sandbox convention, not the providers' official
- * test numbers. Only ever test with made-up phone numbers, never a real person's.
+ * Sandbox outcomes: pass `simulate` on a collection to force one. Anything else succeeds.
+ * (Our own convention, so tests never need special phone numbers.)
  */
-export const TEST_PAYERS: Record<string, { outcome: "failed" | "expired"; reason: string }> = {
-  "0000": { outcome: "failed", reason: "INSUFFICIENT_FUNDS" },
-  "1111": { outcome: "failed", reason: "PAYER_DECLINED" },
-  "2222": { outcome: "expired", reason: "APPROVAL_TIMEOUT" },
+export const TEST_SCENARIOS: Record<string, { outcome: "failed" | "expired"; reason: string }> = {
+  insufficient_funds: { outcome: "failed", reason: "INSUFFICIENT_FUNDS" },
+  declined: { outcome: "failed", reason: "PAYER_DECLINED" },
+  timeout: { outcome: "expired", reason: "APPROVAL_TIMEOUT" },
 }
 
 /** Off-chain asset prices in USD (crypto + xStocks). */

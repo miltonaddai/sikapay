@@ -1,3 +1,4 @@
+import { fakePhoneFor } from "./markets"
 export interface CryptoAsset {
   id: "USDC" | "USDT" | "BTC" | "SOL"
   name: string
@@ -64,7 +65,7 @@ export interface SandboxPreset {
   accent: string
 }
 
-// FAKE demo merchants: business names and MoMo phone numbers are made up for the sandbox, not real people or businesses.
+// FAKE demo merchants: business names are made up and every phone is the FAKE sandbox number (fakePhoneFor in data/markets.ts).
 export const PRESETS: SandboxPreset[] = [
   {
     id: "demo-gh",
@@ -75,7 +76,7 @@ export const PRESETS: SandboxPreset[] = [
     category: "Market Trader",
     country: "GH",
     providerId: "mtn-gh",
-    phone: "0244 000 FAKE",
+    phone: fakePhoneFor("GH"),
     autoParkPct: 40,
     accent: "#D99B26",
   },
@@ -88,7 +89,7 @@ export const PRESETS: SandboxPreset[] = [
     category: "Farmer / Agro",
     country: "KE",
     providerId: "mpesa-ke",
-    phone: "0712 000 FAKE",
+    phone: fakePhoneFor("KE"),
     autoParkPct: 55,
     accent: "#10B981",
   },
@@ -101,7 +102,7 @@ export const PRESETS: SandboxPreset[] = [
     category: "Wholesale",
     country: "NG",
     providerId: "opay-ng",
-    phone: "0803 000 FAKE",
+    phone: fakePhoneFor("NG"),
     autoParkPct: 70,
     accent: "#D95D39",
   },

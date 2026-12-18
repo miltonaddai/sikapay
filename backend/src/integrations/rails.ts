@@ -4,7 +4,7 @@
  */
 import { bus, nowIso, uid, type Money } from "./core.js"
 import { config } from "./config.js"
-import { RAIL_ROUTES, TEST_PAYERS } from "./fixtures.js"
+import { RAIL_ROUTES, TEST_SCENARIOS } from "./fixtures.js"
 
 export type RailStatus = "pending" | "succeeded" | "failed" | "expired"
 
@@ -18,9 +18,11 @@ export interface CollectionRequest {
   description?: string
   /** Our idempotency key; reuse it to safely retry. */
   reference?: string
+  /** Sandbox only: force an outcome (see fixtures TEST_SCENARIOS). Live adapters ignore it. */
+  simulate?: string
 }
 
-export interface Collection extends Required<Omit<CollectionRequest, "description">> {
+export interface Collection extends Required<Omit<CollectionRequest, "description" | "simulate">> {
   id: string
   description: string
   status: RailStatus
@@ -78,8 +80,9 @@ export class SandboxRail implements PaymentRail {
     const existing = this.byRef.get(reference)
     if (existing) return this.collections.get(existing)!
 
+    const { simulate, ...rest } = req
     const c: Collection = {
-      ...req,
+      ...rest,
       reference,
       description: req.description ?? "SikaPay payment",
       id: uid("col"),
@@ -94,7 +97,7 @@ export class SandboxRail implements PaymentRail {
     this.byRef.set(reference, c.id)
 
     // Simulate the provider calling our webhook once the payer acts.
-    const scenario = TEST_PAYERS[req.payerPhone.replace(/\D/g, "").slice(-4)]
+    const scenario = simulate ? TEST_SCENARIOS[simulate] : undefined
     setTimeout(() => {
       void this.handleWebhook({ kind: "collection", id: c.id, status: scenario?.outcome ?? "succeeded", reason: scenario?.reason })
     }, config.sandbox.settleMs)

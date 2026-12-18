@@ -24,7 +24,7 @@ export interface IntegrationMerchant {
 const merchants = new Map<string, IntegrationMerchant>()
 export const sales: { merchantId: string; collectionId: string; amount: Money; amountUsd: number; parked?: Money; at: string }[] = []
 
-const digits = (p: string) => p.replace(/\D/g, "").slice(-9)
+const norm = (p: string) => p.replace(/[\s+()-]/g, "").toUpperCase()
 
 export function upsertMerchant(m: IntegrationMerchant) {
   merchants.set(m.id, m)
@@ -32,7 +32,8 @@ export function upsertMerchant(m: IntegrationMerchant) {
   return m
 }
 export const getMerchant = (id: string) => merchants.get(id)
-export const merchantByPhone = (phone: string) => [...merchants.values()].find((m) => digits(m.phone) === digits(phone))
+/** Most recently registered merchant with this number (sandbox merchants in a country share the FAKE number). */
+export const merchantByPhone = (phone: string) => [...merchants.values()].reverse().find((m) => norm(m.phone) === norm(phone))
 
 /** Convert an amount of local currency to USDC at the fixture mid rate (display/scoring only). */
 export const toUsd = (m: Money) => (m.currency === "USDC" ? toMajor(m) : toMajor(m) / (FX_MID[m.currency] ?? NaN))

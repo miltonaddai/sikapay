@@ -8,7 +8,7 @@ import { ThemeToggle } from "@/components/layout/AppLayout"
 import { RangeSlider, Sparkline } from "@/components/ui-bits"
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { useSandbox } from "@/lib/store"
-import { MARKETS, formatLocal, marketByCode, type CountryCode } from "@/data/markets"
+import { MARKETS, fakePhoneFor, formatLocal, marketByCode, type CountryCode } from "@/data/markets"
 import { PRESETS, XSTOCKS } from "@/data/assets"
 import { cn } from "@/lib/utils"
 
@@ -53,9 +53,11 @@ function SectionHead({ eyebrow, title, text, aside }: { eyebrow: string; title: 
   )
 }
 
-// FAKE MoMo phone number: the mockup's merchant number is made up, not a real person's.
+// The mockup uses the FAKE sandbox number (fakePhoneFor in data/markets.ts).
+const TYPED_PHONE = fakePhoneFor("GH").replace(/\s/g, "")
+
 function PhoneMockup() {
-  const qr = useMemo(() => "sikapay://pay?merchant=Demo+Makola+Produce&phone=0244000FAKE&provider=MTN+MoMo&amount=120.00&currency=GHS&country=GH", [])
+  const qr = useMemo(() => `sikapay://pay?merchant=Demo+Makola+Produce&phone=${encodeURIComponent(TYPED_PHONE)}&provider=MTN+MoMo&amount=120.00&currency=GHS&country=GH`, [])
   return (
     <div className="relative mx-auto w-full max-w-[420px] px-6 py-6 sm:px-12">
       <div className="relative mx-auto w-[248px] rounded-[2.6rem] bg-[#0B1511] p-2.5 shadow-[0_50px_100px_-30px_rgba(0,0,0,0.6)] ring-1 ring-white/10 sm:w-[276px] 2xl:w-[300px]">
@@ -82,7 +84,7 @@ function PhoneMockup() {
           </div>
           <div className="mt-3 flex items-center gap-2 rounded-xl bg-[#F1EEE6] p-2.5">
             <Phone className="size-3.5 text-[#A86F0A]" />
-            <div className="font-mono text-[11px]">*170*0244000FAKE#</div>
+            <div className="font-mono text-[11px]">*170*{TYPED_PHONE}#</div>
           </div>
         </div>
       </div>
