@@ -64,6 +64,7 @@ export interface SandboxPreset {
   accent: string
 }
 
+// FAKE MoMo phone numbers: the demo merchants' numbers are made up for the sandbox, not real people's.
 export const PRESETS: SandboxPreset[] = [
   {
     id: "ama",

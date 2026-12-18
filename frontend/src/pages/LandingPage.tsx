@@ -53,6 +53,7 @@ function SectionHead({ eyebrow, title, text, aside }: { eyebrow: string; title: 
   )
 }
 
+// FAKE MoMo phone number: the mockup's merchant number is made up, not a real person's.
 function PhoneMockup() {
   const qr = useMemo(() => "sikapay://pay?merchant=Ama%27s+Makola+Produce&phone=0244123456&provider=MTN+MoMo&amount=120.00&currency=GHS&country=GH", [])
   return (

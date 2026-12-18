@@ -20,6 +20,7 @@ export interface Market {
   locale: string
   decimals: number
   dial: string
+  /** FAKE MoMo phone number shown as the input placeholder: made up, not a real person's. */
   phonePlaceholder: string
   providers: Provider[]
   presets: number[]
