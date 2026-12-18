@@ -39,7 +39,7 @@ export const MARKETS: Market[] = [
     locale: "en-GH",
     decimals: 2,
     dial: "+233",
-    phonePlaceholder: "024 412 3456",
+    phonePlaceholder: "0244 000 FAKE",
     providers: [
       { id: "mtn-gh", name: "MTN MoMo", short: "MTN", color: "#F5B731", ussd: "*170#", kind: "mobile-money" },
       { id: "telecel-gh", name: "Telecel Cash", short: "Telecel", color: "#D95D39", ussd: "*110#", kind: "mobile-money" },
@@ -58,7 +58,7 @@ export const MARKETS: Market[] = [
     locale: "en-KE",
     decimals: 2,
     dial: "+254",
-    phonePlaceholder: "0712 345 678",
+    phonePlaceholder: "0712 000 FAKE",
     providers: [
       { id: "mpesa-ke", name: "M-Pesa", short: "M-Pesa", color: "#10B981", ussd: "*334#", kind: "mobile-money" },
       { id: "airtel-ke", name: "Airtel Money", short: "Airtel", color: "#D95D39", ussd: "*334#", kind: "mobile-money" },
@@ -76,7 +76,7 @@ export const MARKETS: Market[] = [
     locale: "en-NG",
     decimals: 2,
     dial: "+234",
-    phonePlaceholder: "0803 123 4567",
+    phonePlaceholder: "0803 000 FAKE",
     providers: [
       { id: "opay-ng", name: "OPay", short: "OPay", color: "#10B981", ussd: "*955#", kind: "wallet" },
       { id: "palmpay-ng", name: "PalmPay", short: "PalmPay", color: "#0A4D3C", ussd: "*861#", kind: "wallet" },
@@ -95,7 +95,7 @@ export const MARKETS: Market[] = [
     locale: "fr-SN",
     decimals: 0,
     dial: "+221",
-    phonePlaceholder: "77 123 45 67",
+    phonePlaceholder: "77 000 FAKE",
     providers: [
       { id: "wave-sn", name: "Wave", short: "Wave", color: "#3B82F6", ussd: "*708#", kind: "mobile-money" },
       { id: "orange-sn", name: "Orange Money", short: "Orange", color: "#F97316", ussd: "#144#", kind: "mobile-money" },
@@ -113,7 +113,7 @@ export const MARKETS: Market[] = [
     locale: "fr-CI",
     decimals: 0,
     dial: "+225",
-    phonePlaceholder: "07 12 34 56 78",
+    phonePlaceholder: "07 00 00 FAKE",
     providers: [
       { id: "wave-ci", name: "Wave", short: "Wave", color: "#3B82F6", ussd: "*155#", kind: "mobile-money" },
       { id: "orange-ci", name: "Orange Money", short: "Orange", color: "#F97316", ussd: "#144#", kind: "mobile-money" },
@@ -131,7 +131,7 @@ export const MARKETS: Market[] = [
     locale: "en-ZA",
     decimals: 2,
     dial: "+27",
-    phonePlaceholder: "082 123 4567",
+    phonePlaceholder: "082 000 FAKE",
     providers: [
       { id: "snapscan-za", name: "SnapScan", short: "SnapScan", color: "#0A4D3C", ussd: "QR", kind: "qr" },
       { id: "ozow-za", name: "Ozow", short: "Ozow", color: "#D99B26", ussd: "EFT", kind: "bank" },
@@ -150,7 +150,7 @@ export const MARKETS: Market[] = [
     locale: "en-UG",
     decimals: 0,
     dial: "+256",
-    phonePlaceholder: "0772 123 456",
+    phonePlaceholder: "0772 000 FAKE",
     providers: [
       { id: "mtn-ug", name: "MTN MoMo", short: "MTN", color: "#F5B731", ussd: "*165#", kind: "mobile-money" },
       { id: "airtel-ug", name: "Airtel Money", short: "Airtel", color: "#D95D39", ussd: "*185#", kind: "mobile-money" },

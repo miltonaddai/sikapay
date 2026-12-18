@@ -5,7 +5,7 @@ import { handleUssd, SandboxSms, type UssdContext } from "./messaging.js"
 
 function fakeCtx() {
   const calls: unknown[][] = []
-  const merchant = { id: "m_1", name: "Ama Produce", railId: "mtn-gh", currency: "GHS", autoParkPct: 40 }
+  const merchant = { id: "m_1", name: "Demo Produce", railId: "mtn-gh", currency: "GHS", autoParkPct: 40 }
   const ctx: UssdContext = {
     merchantFor: (phone) => (phone.endsWith("244123456") ? merchant : undefined),
     balanceText: async () => "Today: 0.00 GHS",
@@ -24,7 +24,7 @@ describe("USSD menu", () => {
 
   it("shows the main menu with the current auto-park %", async () => {
     const r = await ussd("", fakeCtx().ctx)
-    assert.match(r, /^CON SikaPay · Ama Produce/)
+    assert.match(r, /^CON SikaPay · Demo Produce/)
     assert.match(r, /3\. Auto-park \(40%\)/)
   })
 

@@ -9,7 +9,7 @@ import { SandboxProvider, useSandbox, type SignupInput } from "./store"
 const wrapper = ({ children }: { children: ReactNode }) => <SandboxProvider>{children}</SandboxProvider>
 const GH = marketByCode("GH")
 
-const AMA: SignupInput = { businessName: "Ama Produce", category: "Market Trader", country: "GH", providerId: "mtn-gh", phone: "024 412 3456", autoParkPct: 40 }
+const AMA: SignupInput = { businessName: "Demo Produce", category: "Market Trader", country: "GH", providerId: "mtn-gh", phone: "0244 000 FAKE", autoParkPct: 40 }
 
 /** A signed-up merchant, with balances zeroed where a test wants exact arithmetic. */
 function setup(input: Partial<SignupInput> = {}) {
@@ -32,7 +32,7 @@ describe("signup", () => {
 
   it("seeds a merchant with balances and history, and mirrors to the API", () => {
     const h = setup()
-    expect(s(h).merchant).toMatchObject({ businessName: "Ama Produce", country: "GH", autoParkPct: 40 })
+    expect(s(h).merchant).toMatchObject({ businessName: "Demo Produce", country: "GH", autoParkPct: 40 })
     expect(s(h).state.localBalance).toBeGreaterThan(0)
     expect(s(h).state.crypto.USDC).toBeGreaterThan(0)
     expect(s(h).state.activity.length).toBeGreaterThan(0)
@@ -45,7 +45,7 @@ describe("signup", () => {
     const balance = s(h).state.localBalance
     h.unmount()
     const again = renderHook(() => useSandbox(), { wrapper })
-    expect(again.result.current.merchant?.businessName).toBe("Ama Produce")
+    expect(again.result.current.merchant?.businessName).toBe("Demo Produce")
     expect(again.result.current.state.localBalance).toBe(balance)
   })
 

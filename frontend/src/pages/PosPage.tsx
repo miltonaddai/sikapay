@@ -51,7 +51,7 @@ export default function PosPage() {
       ? "SnapScan QR"
       : provider.ussd === "EFT"
         ? `Pay ${provider.name}`
-        : `${provider.ussd.replace("#", "")}*${(merchant?.phone ?? "").replace(/\D/g, "")}#`
+        : `${provider.ussd.replace("#", "")}*${(merchant?.phone ?? "").replace(/\s/g, "")}#`
 
   const resetIfPaid = () => {
     if (phase === "paid") {

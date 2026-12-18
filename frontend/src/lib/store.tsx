@@ -88,11 +88,11 @@ function seedState(input: SignupInput): SandboxState {
   const park = input.autoParkPct / 100
 
   const sales: { label: string; usd: number; mins: number; payer: string }[] = [
-    { label: "Tomato crate × 2", usd: 14.2, mins: 38, payer: "Kwesi A." },
-    { label: "Plantains (bunch)", usd: 4.6, mins: 95, payer: "Efua M." },
-    { label: "Onions 5kg", usd: 7.9, mins: 180, payer: "Nana Y." },
-    { label: "Pepper & ginger", usd: 3.1, mins: 320, payer: "Abena K." },
-    { label: "Yam tubers × 6", usd: 18.4, mins: 1440, payer: "Kojo B." },
+    { label: "Tomato crate × 2", usd: 14.2, mins: 38, payer: "Test Payer A" },
+    { label: "Plantains (bunch)", usd: 4.6, mins: 95, payer: "Test Payer B" },
+    { label: "Onions 5kg", usd: 7.9, mins: 180, payer: "Test Payer C" },
+    { label: "Pepper & ginger", usd: 3.1, mins: 320, payer: "Test Payer D" },
+    { label: "Yam tubers × 6", usd: 18.4, mins: 1440, payer: "Test Payer E" },
   ]
 
   const activity: ActivityItem[] = []
@@ -303,7 +303,7 @@ export function SandboxProvider({ children }: { children: ReactNode }) {
       const usd = amount / mk.usdRate
       const parked = Math.round(usd * park * 100) / 100
       const keepLocal = amount * (1 - park)
-      const payers = ["Adjoa S.", "Musa D.", "Wanjiku N.", "Thabo L.", "Fatou D.", "Aisha O."]
+      const payers = ["Test Payer A", "Test Payer B", "Test Payer C", "Test Payer D", "Test Payer E", "Test Payer F"]
       const payer = payers[Math.floor(Math.random() * payers.length)]
       const item: ActivityItem = {
         id: uid("a"),

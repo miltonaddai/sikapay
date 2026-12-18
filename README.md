@@ -31,7 +31,7 @@ npm run build
 
 | Route | What it does |
 | --- | --- |
-| `/signup` | Sandbox onboarding: business/stall name, category, country & currency, mobile money provider, phone number, auto-park % slider, plus 3 one-click demo merchants (Ama's Makola Produce, Kamau Rift Valley Farms, Chidi Balogun Textiles). |
+| `/signup` | Sandbox onboarding: business/stall name, category, country & currency, mobile money provider, phone number, auto-park % slider, plus 3 one-click demo merchants (Demo Makola Produce, Demo Rift Valley Farms, Demo Balogun Textiles). |
 | `/pos` | Accept Payment terminal: curvy keypad, per-country amount presets, item label, auto-park preview, merchant QR payment card with a real scannable SVG QR, MoMo number, USSD fallback, and **Simulate Customer MoMo Payment** with an animated confirmation ripple. |
 | `/treasury` | Combined balance, auto-park to USDC slider, local ⇄ USDC / USDT / BTC / SOL swap, vault holdings, and a curved inflation-shield chart. |
 | `/xstocks` | Fractional NVDAx, AAPLx, SPYx, TSLAx, MSFTx, GLDx with animated sparklines, Buy/Sell modal and portfolio. |

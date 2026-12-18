@@ -32,7 +32,7 @@ const until = async (check: () => Promise<boolean>, ms = 2000) => {
 }
 
 async function signup(autoParkPct = 40) {
-  const { data } = await api("/api/sandbox/signup", { body: { businessName: "Ama Produce", country: "GH", providerId: "mtn-gh", phone: MERCHANT_PHONE, autoParkPct } })
+  const { data } = await api("/api/sandbox/signup", { body: { businessName: "Demo Produce", country: "GH", providerId: "mtn-gh", phone: MERCHANT_PHONE, autoParkPct } })
   return data.merchant.id as string
 }
 
@@ -97,7 +97,7 @@ describe("API", () => {
   it("serves the USSD menu as plain text to form posts", async () => {
     await signup()
     const { data: menu } = await api("/api/integrations/ussd", { form: { sessionId: "s1", phoneNumber: "+233244123456", serviceCode: "*384#", text: "" } })
-    assert.match(menu, /^CON SikaPay · Ama Produce/)
+    assert.match(menu, /^CON SikaPay · Demo Produce/)
     const { data: reqd } = await api("/api/integrations/ussd", { form: { sessionId: "s1", phoneNumber: "+233244123456", serviceCode: "*384#", text: "2*0201112233*25" } })
     assert.match(reqd, /^END Request sent to 0201112233 for 25\.00 GHS/)
   })
